@@ -8,7 +8,8 @@ const budgets = {
   initialJavaScript: 500 * KIB,
   largestJavaScriptGzip: 230 * KIB,
   totalJavaScriptGzip: 480 * KIB,
-  totalCssGzip: 10 * KIB,
+  editorCssGzip: 10 * KIB,
+  totalCssGzip: 15 * KIB,
 }
 
 async function collectFiles(directory) {
@@ -54,6 +55,7 @@ const measurements = [
   ['Initial JavaScript', initialJavaScriptBytes, budgets.initialJavaScript, initialPaths.join(', ') || 'not found', false],
   ['Largest JavaScript asset', largestJavaScript.gzipBytes, budgets.largestJavaScriptGzip, largestJavaScript.path],
   ['Total JavaScript', totalJavaScriptGzip, budgets.totalJavaScriptGzip, 'all JavaScript assets'],
+  ...css.map(asset => ['Editor CSS', asset.gzipBytes, budgets.editorCssGzip, asset.path]),
   ['Total CSS', totalCssGzip, budgets.totalCssGzip, 'all CSS assets'],
 ]
 

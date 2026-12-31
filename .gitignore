@@ -25,3 +25,11 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Impeccable machine settings and review evidence
+/.agents/skills/impeccable
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
+/.impeccable/review/
+/.impeccable/questions/
+/.impeccable/mocks/

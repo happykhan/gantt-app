@@ -371,7 +371,7 @@ function BuilderRoute() {
   return (
     <>
       <GanttPage {...projectState} />
-      <AppFooter autosaveStatus={autosaveStatus} />
+      <a className="gx-btn" href="/">Open Transit editor</a><AppFooter autosaveStatus={autosaveStatus} />
     </>
   )
 }
@@ -391,6 +391,7 @@ function App() {
       <div className="app-root">
         <NavBar appName="Gantt Builder" appSubtitle="Grant timeline maker" githubUrl="https://github.com/happykhan/gantt-app" icon={<AppIcon />} />
         <Routes>
+          <Route path="/classic" element={<BuilderRoute />} />
           <Route path="/" element={<BuilderRoute />} />
           <Route path="/about" element={<AboutRoute />} />
           <Route path="*" element={<Navigate to="/" replace />} />
