@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 2,
+  "title": "Design System: Gantt Builder",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Navy",
+        "canonical": "#142638",
+        "tonalRamp": [
+          "oklch(15% 0.013 250)",
+          "oklch(26% 0.022 250)",
+          "oklch(38% 0.036 250)",
+          "oklch(50% 0.045 250)",
+          "oklch(62% 0.045 250)",
+          "oklch(74% 0.041 250)",
+          "oklch(85% 0.027 250)",
+          "oklch(95% 0.011 250)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#536577",
+        "tonalRamp": [
+          "oklch(15% 0.012 250)",
+          "oklch(26% 0.020 250)",
+          "oklch(38% 0.032 250)",
+          "oklch(50% 0.040 250)",
+          "oklch(62% 0.040 250)",
+          "oklch(74% 0.036 250)",
+          "oklch(85% 0.024 250)",
+          "oklch(95% 0.010 250)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#dbe3e8",
+        "tonalRamp": [
+          "oklch(15% 0.006 245)",
+          "oklch(26% 0.010 245)",
+          "oklch(38% 0.016 245)",
+          "oklch(50% 0.020 245)",
+          "oklch(62% 0.020 245)",
+          "oklch(74% 0.018 245)",
+          "oklch(85% 0.012 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#acbdc9",
+        "tonalRamp": [
+          "oklch(15% 0.009 245)",
+          "oklch(26% 0.015 245)",
+          "oklch(38% 0.024 245)",
+          "oklch(50% 0.030 245)",
+          "oklch(62% 0.030 245)",
+          "oklch(74% 0.027 245)",
+          "oklch(85% 0.018 245)",
+          "oklch(95% 0.007 245)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "canonical": "#f3f6f8",
+        "tonalRamp": [
+          "oklch(15% 0.003 245)",
+          "oklch(26% 0.005 245)",
+          "oklch(38% 0.008 245)",
+          "oklch(50% 0.010 245)",
+          "oklch(62% 0.010 245)",
+          "oklch(74% 0.009 245)",
+          "oklch(85% 0.006 245)",
+          "oklch(95% 0.003 245)"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "canonical": "#006760",
+        "tonalRamp": [
+          "oklch(15% 0.030 187)",
+          "oklch(26% 0.050 187)",
+          "oklch(38% 0.080 187)",
+          "oklch(50% 0.100 187)",
+          "oklch(62% 0.100 187)",
+          "oklch(74% 0.090 187)",
+          "oklch(85% 0.060 187)",
+          "oklch(95% 0.025 187)"
+        ]
+      },
+      "wash": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "canonical": "#dbf3ed",
+        "tonalRamp": [
+          "oklch(15% 0.012 175)",
+          "oklch(26% 0.020 175)",
+          "oklch(38% 0.032 175)",
+          "oklch(50% 0.040 175)",
+          "oklch(62% 0.040 175)",
+          "oklch(74% 0.036 175)",
+          "oklch(85% 0.024 175)",
+          "oklch(95% 0.010 175)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Amber",
+        "canonical": "#ffc745",
+        "tonalRamp": [
+          "oklch(15% 0.048 85)",
+          "oklch(26% 0.080 85)",
+          "oklch(38% 0.128 85)",
+          "oklch(50% 0.160 85)",
+          "oklch(62% 0.160 85)",
+          "oklch(74% 0.144 85)",
+          "oklch(85% 0.096 85)",
+          "oklch(95% 0.040 85)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "canonical": "#a73323",
+        "tonalRamp": [
+          "oklch(15% 0.048 30)",
+          "oklch(26% 0.080 30)",
+          "oklch(38% 0.128 30)",
+          "oklch(50% 0.160 30)",
+          "oklch(62% 0.160 30)",
+          "oklch(74% 0.144 30)",
+          "oklch(85% 0.096 30)",
+          "oklch(95% 0.040 30)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Study",
+        "purpose": "Editable study name"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Editor copy"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form fields"
+      },
+      "figure-title": {
+        "displayName": "Figure title",
+        "purpose": "Printed title"
+      }
+    },
+    "shadows": [
+      {
+        "name": "filter",
+        "value": "0 1px 4px #14263822",
+        "purpose": "Selected package"
+      }
+    ],
+    "motion": [
+      {
+        "name": "inspect",
+        "value": "0.2s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Desktop inspector when motion is allowed"
+      },
+      {
+        "name": "enter",
+        "value": "0.18s ease-out",
+        "purpose": "Dialog when motion is allowed"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-width-1120",
+        "value": "1120px"
+      },
+      {
+        "name": "max-width-760",
+        "value": "760px"
+      },
+      {
+        "name": "max-width-535",
+        "value": "535px"
+      },
+      {
+        "name": "max-width-365",
+        "value": "365px"
+      },
+      {
+        "name": "max-width-350",
+        "value": "350px"
+      },
+      {
+        "name": "plot-below",
+        "value": "620px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Export figure",
+      "kind": "button",
+      "refersTo": "export",
+      "description": "Export the full schedule",
+      "html": "<button class=\"ds-export\" >Export figure</button>",
+      "css": ".ds-export{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;background:#ffc745;color:#142638;padding-inline:19px}.ds-export:hover:not(:disabled),.ds-export:active{background:#ffda80}.ds-export:focus-visible{outline:2px solid #142638;outline-offset:-4px}.ds-export:disabled{opacity:.52}"
+    },
+    {
+      "name": "Add task",
+      "kind": "button",
+      "refersTo": "primary",
+      "description": "Start an activity",
+      "html": "<button class=\"ds-primary\" ><svg width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M0 7h14M7 0v14\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>Add task</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;background:var(--button,#142638);color:white;padding-inline:19px}.ds-primary:hover:not(:disabled),.ds-primary:active{background:#213f5b}.ds-primary:focus-visible{outline:2px solid white;outline-offset:-4px}.ds-primary:disabled{opacity:.52}"
+    },
+    {
+      "name": "Import",
+      "kind": "button",
+      "refersTo": "outline",
+      "description": "Open import options",
+      "html": "<button class=\"ds-outline\" >Import</button>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;border-color:var(--rule,#acbdc9);color:var(--accent,#006760);padding-inline:18px}.ds-outline:hover:not(:disabled),.ds-outline:active{background:var(--wash,#dbf3ed);color:var(--accent,#006760)}.ds-outline:focus-visible{outline:2px solid var(--accent,#006760);outline-offset:-2px}.ds-outline:disabled{opacity:.52}"
+    },
+    {
+      "name": "Task name",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Edit an activity name",
+      "html": "<input class=\"ds-field\" aria-label=\"Task name\" value=\"Data collection\">",
+      "css": ".ds-field{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;font:16px/1.45 \"Helvetica Neue\",Arial,sans-serif;border-color:var(--rule,#acbdc9);background:var(--paper,#fff)}.ds-field:hover:not(:disabled),.ds-field:active{cursor:text}.ds-field:focus-visible{outline:2px solid var(--accent,#006760);outline-offset:-2px}.ds-field:disabled{opacity:.52}"
+    },
+    {
+      "name": "Work package",
+      "kind": "chip",
+      "refersTo": "package",
+      "description": "Filter the timeline",
+      "html": "<button class=\"ds-package\" aria-pressed=\"true\"><i class=\"ds-swatch\"></i>WP1 <small>3</small></button>",
+      "css": ".ds-package{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;background:var(--paper,#fff);box-shadow:0 1px 4px #14263822;min-height:44px;padding-inline:9px}.ds-package:hover:not(:disabled),.ds-package:active{background:var(--wash,#dbf3ed);color:var(--accent,#006760)}.ds-package:focus-visible{outline:2px solid var(--accent,#006760);outline-offset:-2px}.ds-package:disabled{opacity:.52}.ds-swatch{background:#006c67;width:19px;height:11px;border-radius:9px}.ds-package small{font-weight:400;color:var(--muted,#536577)}"
+    },
+    {
+      "name": "Selected activity",
+      "kind": "custom",
+      "refersTo": "activity",
+      "description": "Edit this task",
+      "html": "<button class=\"ds-activity\" ><i class=\"ds-stop\"></i>Data collection</button>",
+      "css": ".ds-activity{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;background:var(--wash,#dbf3ed);border-radius:0;border-bottom-color:var(--line,#dbe3e8)}.ds-activity:hover:not(:disabled),.ds-activity:active{background:var(--wash,#dbf3ed);color:var(--accent,#006760)}.ds-activity:focus-visible{outline:2px solid var(--accent,#006760);outline-offset:-2px}.ds-activity:disabled{opacity:.52}.ds-stop{width:8px;height:8px;border:3px solid #006c67;border-radius:50%;background:var(--paper,#fff)}"
+    },
+    {
+      "name": "Timeline",
+      "kind": "nav",
+      "refersTo": "view",
+      "description": "Switch to the timeline",
+      "html": "<button class=\"ds-view\" aria-pressed=\"true\">Timeline</button>",
+      "css": ".ds-view{display:inline-flex;align-items:center;gap:9px;font:600 15px/1.3 \"Helvetica Neue\",Arial,sans-serif;min-height:42px;border:1px solid transparent;border-radius:6px;padding:9px 12px;background:none;color:var(--ink,#142638);cursor:pointer;border-bottom:3px solid currentColor;border-radius:0;font-size:14px}.ds-view:hover:not(:disabled),.ds-view:active{background:var(--wash,#dbf3ed);color:var(--accent,#006760)}.ds-view:focus-visible{outline:2px solid var(--accent,#006760);outline-offset:-2px}.ds-view:disabled{opacity:.52}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Transit map",
+    "overview": "Read across from a station to see when the task runs. Read down the line to find the other activities in the same work package.\n\nThe editor keeps the selected activity beside its dates. A reviewer sees the whole project on white paper, with the package key below the calendar.",
+    "keyCharacteristics": [
+      "Connected stops beside task names",
+      "A ruled calendar with a fixed activity column",
+      "Separate screen and paper treatments"
+    ],
+    "rules": [
+      {
+        "name": "The Paper Rule",
+        "body": "Keep the proof white in every theme and include all tasks even when a package filter is active.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do connect adjacent stops only within one package.",
+      "Do keep names visible as dates scroll in column mode."
+    ],
+    "donts": [
+      "Don't carry selection strokes or station tracks into the figure.",
+      "Don't use a filter to crop the export."
+    ]
+  },
+  "generatedAt": "2026-12-31T13:09:20.380250+00:00",
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "609e05cdf5440c10ce31a817948eb6cf30fbc57db7f4a54a9bdaacb2f9e81d41"
+  }
+}

@@ -29,7 +29,7 @@ function calendarDate(year, month, day) {
   return isIsoDate(iso) ? iso : null
 }
 
-export function parseDateValue(rawValue) {
+export function parseDateValue(rawValue, order) {
   if (typeof rawValue === 'number' && Number.isFinite(rawValue)) {
     const excelEpoch = Date.UTC(1899, 11, 30)
     const parsed = new Date(excelEpoch + Math.floor(rawValue) * 86_400_000)
@@ -50,6 +50,22 @@ export function parseDateValue(rawValue) {
       : { value: text, error: 'is not a valid calendar date' }
   }
 
+  if (order !== undefined) {
+    const parts = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/)
+    if (parts) {
+      const [,a,b,y] = parts.map(Number)
+      if (!order && a <= 12 && b <= 12 && a !== b) return {value:text,error:'is ambiguous. Choose the date order below'}
+      const mdy = order ? order === 'MDY' : b > 12
+      const date = calendarDate(y,mdy?a:b,mdy?b:a)
+      return date ? {value:date,error:null} : {value:text,error:'is not a valid calendar date'}
+    }
+    const named = text.match(/^(?:(\d{1,2}) )?([A-Za-z]+) (\d{4})$/)
+    if (named) {
+      const month = 'january february march april may june july august september october november december'.split(' ').findIndex(m=>[m,m.slice(0,3)].includes(named[2].toLowerCase()))+1
+      const date = month && calendarDate(+named[3],month,Number(named[1]||1))
+      if (date) return {value:date,error:null}
+    }
+  }
   const british = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   if (british) {
     const value = calendarDate(Number(british[3]), Number(british[2]), Number(british[1]))
@@ -123,7 +139,7 @@ function resolveDependencies(tasks, rawDependencies, rowNumbers, errors) {
   })
 }
 
-export function parseTableData(inputRows) {
+export function parseTableData(inputRows, order) {
   const rows = inputRows
     .map(row => Array.isArray(row) ? row.map(cell => cell ?? '') : [])
     .filter(row => row.some(cell => String(cell).trim() !== ''))
@@ -140,8 +156,9 @@ export function parseTableData(inputRows) {
   const firstDataRowNumber = hasHeader ? 2 : 1
   const columns = {}
 
+  const hasName = headers.some(h=>!['wp','work package'].includes(normalise(h)) && matchColumn(h)==='name')
   headers.forEach((header, index) => {
-    const key = matchColumn(header)
+    const key = hasName && ['work package','wp'].includes(normalise(header)) ? 'category' : matchColumn(header)
     if (key && columns[key] == null) columns[key] = index
   })
 
@@ -162,8 +179,8 @@ export function parseTableData(inputRows) {
     const read = field => columns[field] == null ? '' : row[columns[field]]
     const name = String(read('name') ?? '').trim()
     const suppliedId = String(read('id') ?? '').trim()
-    const start = parseDateValue(read('start'))
-    const end = parseDateValue(read('end'))
+    const start = parseDateValue(read('start'),order)
+    const end = order !== undefined && !String(read('end')??'').trim() ? start : parseDateValue(read('end'),order)
     const progress = parseProgress(read('progress'))
     const category = String(read('category') ?? '').trim()
     const colour = String(read('colour') ?? '').trim()
@@ -208,13 +225,13 @@ export function parseTableData(inputRows) {
   }
 }
 
-export async function parseExcelFile(buffer) {
+export async function parseExcelFile(buffer,order) {
   const { spreadsheetRows } = await import('./parseSpreadsheet')
   const rows = spreadsheetRows(buffer)
-  return parseTableData(rows)
+  return parseTableData(rows,order)
 }
 
-export function parsePastedText(text) {
+export function parsePastedText(text,order) {
   if (!text.trim()) {
     return { tasks: [], categoryColors: {}, errors: [{ row: null, field: 'data', message: 'No rows were found.' }] }
   }
@@ -223,7 +240,7 @@ export function parsePastedText(text) {
     delimitersToGuess: ['\t', ','],
     skipEmptyLines: 'greedy',
   })
-  const result = parseTableData(parsed.data)
+  const result = parseTableData(parsed.data,order)
   const syntaxErrors = parsed.errors.map(item => ({
     row: typeof item.row === 'number' ? item.row + 1 : null,
     field: 'CSV',

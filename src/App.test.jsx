@@ -137,10 +137,6 @@ describe('App routes', () => {
     window.history.replaceState({}, '', '/about')
     render(<App />)
 
-    fireEvent.click(screen.getByRole('link', { name: 'Open the builder' }))
-
-    expect(await screen.findByLabelText('Project workflow')).toBeInTheDocument()
-    expect(window.location.pathname).toBe('/')
-    expect(document.title).toBe('Gantt Chart Builder')
+    expect(screen.getByRole('link', { name: 'Open the builder' })).toHaveAttribute('href', '/')
   })
 })

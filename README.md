@@ -1,5 +1,11 @@
 # Gantt Builder
 
+The default editor groups work packages into coloured routes. Select **Use example** to try a three-year grant. Select a task to change its package and dates, or drag a bar to move it. Use the package pencil to rename a group or change its colour. Filters keep the time axis fixed. Export always includes the full plan, with an independent print preview.
+
+**Project → Classic editor** opens the previous workflow at `/classic`. Both editors use the same versioned local project. Save a JSON copy before switching devices. The About page remains at `/about`.
+
+## Classic editor
+
 A browser-based Gantt chart tool built for academic grant applications and project planning. No account, no server: everything runs locally.
 
 **Live app:** https://gantt-app-wheat.vercel.app

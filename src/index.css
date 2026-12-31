@@ -4,6 +4,7 @@
 @import "tailwindcss";
 
 :root {
+  --gx-text-muted: #506177;
   --gx-accent: #0f766e;
   --gx-accent-hover: #115e59;
   --gx-error: #b91c1c;
@@ -11,6 +12,7 @@
 }
 
 [data-theme="dark"] {
+  --gx-text-muted: #b0bfd3;
   --gx-accent: #5eead4;
   --gx-accent-hover: #2dd4bf;
   --gx-error: #fca5a5;
@@ -52,6 +54,7 @@ body,
 #root { height: 100%; margin: 0; }
 
 .app-root {
+  color: var(--gx-text);
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -357,7 +360,7 @@ body,
 .palette-swatches { display: flex; flex: 1; gap: 3px; }
 .palette-swatches i { height: 16px; flex: 1; border-radius: 3px; }
 .export-scale-control button { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.export-scale-control small { font-size: 10px; opacity: .75; }
+.export-scale-control small { font-size: 11px; }
 
 .help-section { margin-bottom: 20px; }
 .help-section p { margin: -4px 0 8px; color: var(--gx-text-muted); font-size: 11px; }

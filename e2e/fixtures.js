@@ -63,7 +63,7 @@ export async function openEmpty(page) {
     localStorage.clear()
     sessionStorage.setItem('e2e-initialised', 'true')
   })
-  await page.goto('/')
+  await page.goto('/classic')
 }
 
 export async function openProject(page, project) {
@@ -73,7 +73,7 @@ export async function openProject(page, project) {
     localStorage.setItem(key, JSON.stringify(value))
     sessionStorage.setItem('e2e-initialised', 'true')
   }, { key: STORAGE_KEY, value: project })
-  await page.goto('/')
+  await page.goto('/classic')
 }
 
 export async function expectTheme(expect, page, projectName) {

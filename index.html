@@ -8,7 +8,10 @@
     <title>Gantt Chart Builder</title>
     <script>
       try {
-        var t = localStorage.getItem('gx-theme') || 'dark'
+        var t = localStorage.getItem('gx-theme') || 'system'
+        if (t === 'system' && /^\/(classic|about)\/?$/.test(location.pathname)) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
         document.documentElement.setAttribute('data-theme', t)
       } catch(e) {}
     </script>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+
 
 const WORKFLOW_STEPS = [
   {
@@ -61,7 +61,7 @@ export default function AboutPage() {
             No account is needed, and your project data stays in your browser.
           </p>
           <div className="about-actions">
-            <Link className="gx-btn gx-btn-primary" to="/">Open the builder</Link>
+            <a className="gx-btn gx-btn-primary" href="/">Open the builder</a>
             <a className="gx-btn gx-btn-secondary" href="https://github.com/happykhan/gantt-app" target="_blank" rel="noopener noreferrer">
               View the source
             </a>
