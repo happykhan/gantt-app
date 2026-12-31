@@ -371,7 +371,7 @@ function BuilderRoute() {
   return (
     <>
       <GanttPage {...projectState} />
-      <a className="gx-btn" href="/">Open Transit editor</a><AppFooter autosaveStatus={autosaveStatus} />
+      <a className="gx-btn gx-btn-secondary" href="/">Open Transit editor</a><AppFooter autosaveStatus={autosaveStatus} />
     </>
   )
 }
