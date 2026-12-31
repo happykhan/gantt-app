@@ -1048,7 +1048,6 @@ main > header {
   @keyframes inspect {
     from {
       transform: translateX(30px);
-      opacity: 0.4;
     }
   }
 }
